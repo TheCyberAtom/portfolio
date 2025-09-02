@@ -123,6 +123,7 @@ const Contact = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
+                aria-label="enter full name"
               />
             </div>
             <div className="email-group input-group">
@@ -137,6 +138,7 @@ const Contact = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 id="email"
                 required
+                aria-label="enter email address"
               />
             </div>
             <div className="message-group input-group">
@@ -151,6 +153,7 @@ const Contact = () => {
                 onChange={(e) => setMessage(e.target.value)}
                 rows="4"
                 required
+                aria-label="enter text message"
               ></textarea>
             </div>
             <button

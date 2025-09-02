@@ -1,18 +1,17 @@
 import SRMImg from "../assets/srm.svg";
 import TCSImg from "../assets/tcs.svg";
+import WissenImg from "../assets/wissen.png"
 import PortfolioImg from "../assets/portfolio.jpeg";
 import TasteTroopImg from "../assets/tastetroop.jpeg";
 import ReactIcon from "../assets/React.svg";
 import JavaScriptIcon from "../assets/JavaScript.svg";
-import HTMLIcon from "../assets/HTML5.svg";
-import CSSIcon from "../assets/CSS3.svg";
-import BootstrapIcon from "../assets/Bootstrap.svg";
+import JavaIcon from "../assets/Java.svg";
+import SpringBootIcon from "../assets/Spring.svg";
 import TailwindIcon from "../assets/Tailwind CSS.svg";
 import ExpressIcon from "../assets/Express.svg";
 import MongoDBIcon from "../assets/MongoDB.svg";
 import TypeScriptIcon from "../assets/TypeScript.svg";
 import GitIcon from "../assets/Git.svg";
-import GitHubIcon from "../assets/GitHub.svg";
 import NextJsIcon from "../assets/Next.js.svg";
 import NodeJsIcon from "../assets/Node.js.svg";
 
@@ -44,44 +43,56 @@ export const userData = {
         type: "Programming Language",
         image: TypeScriptIcon,
       },
-
-      // Frontend Libraries and Frameworks
       {
         id: 3,
+        name: "Java",
+        type: "Programming Language",
+        image: JavaIcon,
+      },
+
+      // Libraries and Frameworks
+      {
+        id: 4,
         name: "React",
         type: "JavaScript Library",
         image: ReactIcon,
       },
       {
-        id: 4,
+        id: 5,
         name: "Next.js",
         type: "React Framework",
         image: NextJsIcon,
       },
+      {
+        id: 6,
+        name: "Spring Boot",
+        type: "Java Framework",
+        image: SpringBootIcon,
+      },
 
       // Styling and CSS Frameworks
-      // {
-      //   id: 5,
-      //   name: "Tailwind CSS",
-      //   type: "CSS Framework",
-      //   image: TailwindIcon,
-      // },
+      {
+        id: 7,
+        name: "Tailwind CSS",
+        type: "CSS Framework",
+        image: TailwindIcon,
+      },
 
       // Backend and Databases
       {
-        id: 6,
+        id: 8,
         name: "Node.js",
         type: "JavaScript Runtime",
         image: NodeJsIcon,
       },
       {
-        id: 7,
+        id: 9,
         name: "Express",
         type: "Web Framework",
         image: ExpressIcon,
       },
       {
-        id: 8,
+        id: 10,
         name: "MongoDB",
         type: "Database",
         image: MongoDBIcon,
@@ -89,7 +100,7 @@ export const userData = {
 
       // Tools and Version Control
       {
-        id: 9,
+        id: 11,
         name: "Git",
         type: "Version Control",
         image: GitIcon,
@@ -102,15 +113,24 @@ export const userData = {
     exp: [
       {
         id: 1,
-        title: "Senior React Developer",
-        company: "Tata Consultancy Services",
+        title: "Software Developer",
+        company: "Wissen Technology",
         location: "Bengaluru, India",
-        year: "Jul 2023 - Present",
-        role: "Leading a team of frontend developers, I ensure on-time delivery of projects while enhancing security through Microsoft Authentication Library integration and optimizing performance by developing reusable components.",
-        image: TCSImg,
+        year: "Feb 2025 - Present",
+        role: "Driving frontend architecture and design decisions of scalable web applications using React. I have introduced best practices for code maintainability, integrated enterprise-grade authentication and authorization, and mentored junior developers to uplift overall team capability and performance. Additionally, I contributed to backend development by implementing RESTful APIs in Java, Spring Boot.",
+        image: WissenImg,
       },
       {
         id: 2,
+        title: "React Developer",
+        company: "Tata Consultancy Services",
+        location: "Bengaluru, India",
+        year: "Jul 2023 - Jan 2025",
+        role: "Actively mentored junior developers, conducted code reviews and introduced performance optimizations. I also ensured on-time delivery of projects while enhancing security through Microsoft Authentication Library integration and optimizing performance by developing reusable components.",
+        image: TCSImg,
+      },
+      {
+        id: 3,
         title: "Frontend Developer",
         company: "Tata Consultancy Services",
         location: "Bengaluru, India",

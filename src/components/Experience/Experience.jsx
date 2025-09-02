@@ -8,7 +8,7 @@ const Experience = () => {
       {userData.experienceData?.exp?.map((expItem, index) => {
         return (
           <div key={index} className="experience-item">
-            <img className="company-logo" src={expItem.image} alt="TCS" />
+            <img className="company-logo" src={expItem.image} alt="company-logo" />
             <div className="vertical-line" />
             <div className="experience-content">
               <span>{expItem.year}</span>

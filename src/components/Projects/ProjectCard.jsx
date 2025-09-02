@@ -20,7 +20,7 @@ const ProjectCard = ({ item }) => {
       </div>
       <div className="project-details">
         <div className="project-title">
-          <h3>{item.name}</h3>
+          <h2>{item.name}</h2>
           <p>{item.description}</p>
         </div>
         <div className="project-stacks">
@@ -39,6 +39,7 @@ const ProjectCard = ({ item }) => {
               target="_blank"
               rel="noopener noreferrer"
               className="code-btn"
+              aria-label="view code of this project"
             >
               <CodeIcon className="code-icon" />
             </a>
@@ -47,6 +48,7 @@ const ProjectCard = ({ item }) => {
               target="_blank"
               rel="noopener noreferrer"
               className="view-btn"
+              aria-label="View this project live"
             >
               <LanguageIcon className="live-icon" />
             </a>
