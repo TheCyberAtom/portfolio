@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
@@ -72,7 +72,7 @@ const Navbar = () => {
                 aria-current={activeId === id ? "true" : undefined}
               >
                 {activeId === id && (
-                  <motion.span
+                  <m.span
                     layoutId="navbar-pill"
                     layoutDependency={activeId}
                     className="navbar-pill"
@@ -98,7 +98,7 @@ const Navbar = () => {
       </div>
       <AnimatePresence>
         {isThemeOpen && (
-          <motion.div
+          <m.div
             className="theme-panel"
             initial={{ opacity: 0, x: "-50%", y: -12 }}
             animate={{ opacity: 1, x: "-50%", y: 0 }}
@@ -106,7 +106,7 @@ const Navbar = () => {
             transition={{ duration: 0.2 }}
           >
             <CustomOptions />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </nav>

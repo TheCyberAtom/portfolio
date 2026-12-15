@@ -1,8 +1,10 @@
-import SRMImg from "../assets/srm.svg";
+import SRMImg from "../assets/srm.webp";
 import TCSImg from "../assets/tcs.svg";
-import WissenImg from "../assets/wissen.png";
-import PortfolioImg from "../assets/portfolio.jpeg";
-import TasteTroopImg from "../assets/tastetroop.jpeg";
+import WissenImg from "../assets/wissen.webp";
+import PortfolioImg from "../assets/portfolio-1440.webp";
+import PortfolioImgSmall from "../assets/portfolio-720.webp";
+import TasteTroopImg from "../assets/tastetroop-1440.webp";
+import TasteTroopImgSmall from "../assets/tastetroop-720.webp";
 import ReactIcon from "../assets/React.svg";
 import JavaScriptIcon from "../assets/JavaScript.svg";
 import JavaIcon from "../assets/Java.svg";
@@ -132,6 +134,7 @@ export const userData = {
           "MongoDB",
         ],
         image: TasteTroopImg,
+        imageSmall: TasteTroopImgSmall,
         github: "https://github.com/TheCyberAtom/TasteTroop",
         website: "https://tastetroop.onrender.com/",
       },
@@ -141,6 +144,7 @@ export const userData = {
         description: "The first version of this site, animated with GSAP.",
         techStack: ["React", "JavaScript", "CSS", "GSAP", "Netlify"],
         image: PortfolioImg,
+        imageSmall: PortfolioImgSmall,
         github: "https://github.com/TheCyberAtom/My-PortFolio",
         website: "https://thecyberatom-v1.netlify.app/",
       },

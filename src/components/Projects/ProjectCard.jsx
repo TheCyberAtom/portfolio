@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useSpring } from "framer-motion";
+import { m, useReducedMotion, useSpring } from "framer-motion";
 import Icon from "../Icon";
 
 const imageVariants = {
@@ -29,7 +29,7 @@ const ProjectCard = ({ item }) => {
   };
 
   return (
-    <motion.article
+    <m.article
       className="project"
       initial={reduceMotion ? false : "hidden"}
       whileInView="visible"
@@ -40,18 +40,20 @@ const ProjectCard = ({ item }) => {
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
-        <motion.div
+        <m.div
           variants={imageVariants}
           style={{ rotateX, rotateY, transformPerspective: 1000 }}
         >
           <img
             src={item.image}
+            srcSet={`${item.imageSmall} 720w, ${item.image} 1440w`}
+            sizes="(max-width: 860px) 90vw, 620px"
             alt={`${item.name} home page on a laptop`}
-            width="2000"
-            height="1333"
+            width="1440"
+            height="960"
             loading="lazy"
           />
-        </motion.div>
+        </m.div>
       </div>
       <div className="project-details">
         <h3>{item.name}</h3>
@@ -78,7 +80,7 @@ const ProjectCard = ({ item }) => {
           </a>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 };
 

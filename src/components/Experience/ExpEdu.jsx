@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { userData } from "../../constants/userData";
 import Timeline from "./Timeline";
 import "./ExpEdu.css";
@@ -47,7 +47,7 @@ const ExpEdu = () => {
           >
             {label}
             {activeId === id && (
-              <motion.span layoutId="tab-underline" className="tab-underline" />
+              <m.span layoutId="tab-underline" className="tab-underline" />
             )}
           </button>
         ))}

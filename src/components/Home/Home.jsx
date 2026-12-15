@@ -1,5 +1,5 @@
 import {
-  motion,
+  m,
   useMotionTemplate,
   useReducedMotion,
   useSpring,
@@ -34,7 +34,7 @@ const Home = () => {
   return (
     <section className="home" id="home" onPointerMove={handlePointerMove}>
       <div className="grid-lines" />
-      <motion.div
+      <m.div
         className="grid-lines grid-lit"
         style={{ "--glow-x": glowX, "--glow-y": glowY }}
       />

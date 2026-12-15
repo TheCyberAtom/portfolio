@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { m, useReducedMotion, useScroll } from "framer-motion";
 
 const Timeline = ({ items }) => {
   const ref = useRef(null);
@@ -10,7 +10,7 @@ const Timeline = ({ items }) => {
   });
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className="timeline"
       initial={{ opacity: 0, x: 24 }}
@@ -18,7 +18,7 @@ const Timeline = ({ items }) => {
       transition={{ duration: 0.3 }}
     >
       <div className="timeline-track">
-        <motion.div
+        <m.div
           className="timeline-progress"
           style={{ scaleY: reduceMotion ? 1 : scrollYProgress }}
         />
@@ -44,7 +44,7 @@ const Timeline = ({ items }) => {
           </li>
         ))}
       </ol>
-    </motion.div>
+    </m.div>
   );
 };
 

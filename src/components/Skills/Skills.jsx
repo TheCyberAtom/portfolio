@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { userData } from "../../constants/userData";
 import "./Skills.css";
 
@@ -16,7 +16,7 @@ const Skills = () => (
       {userData.skillsData.groups.map(({ name, items }) => (
         <div key={name} className="skill-group">
           <h3>{name}</h3>
-          <motion.ul
+          <m.ul
             className="skill-items"
             variants={listVariants}
             initial="hidden"
@@ -24,7 +24,7 @@ const Skills = () => (
             viewport={{ once: true, amount: 0.4 }}
           >
             {items.map((item) => (
-              <motion.li
+              <m.li
                 key={item.name}
                 className="skill-item"
                 variants={itemVariants}
@@ -38,9 +38,9 @@ const Skills = () => (
                   <img className="skill-icon" src={item.image} alt="" />
                 )}
                 {item.name}
-              </motion.li>
+              </m.li>
             ))}
-          </motion.ul>
+          </m.ul>
         </div>
       ))}
     </div>

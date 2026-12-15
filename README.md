@@ -1,8 +1,25 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal site, live at [thecyberatom.netlify.app](https://thecyberatom.netlify.app/). Built with React, Vite and Framer Motion.
 
-Currently, two official plugins are available:
+## Run it locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+The contact form uses [EmailJS](https://www.emailjs.com/) and reads these variables from `.env`:
+
+```
+VITE_APP_EMAILJS_SERVICE_ID
+VITE_APP_EMAILJS_TEMPLATE_ID
+VITE_APP_EMAILJS_USER_ID
+```
+
+## Where things are
+
+- `src/constants/userData.js`: all text, jobs, skills, projects and links
+- `src/theme/theme.js`: theme colours and contrast rules
+- `src/components/`: one folder per page section
+- `public/Resume_Portfolio.pdf`: the downloadable resume

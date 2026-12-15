@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
-
 /* Colours are the dark defaults; theme/theme.js overrides them at runtime. */
 :root {
   --background-color: #0a0a0a;
@@ -108,7 +106,10 @@ img {
   font-weight: 500;
   border: 1px solid var(--secondary-color);
   border-radius: 999px;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .primary-button {

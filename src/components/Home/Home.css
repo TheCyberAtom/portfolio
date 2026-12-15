@@ -74,7 +74,8 @@
   --line: color-mix(in srgb, var(--text-color) 7%, transparent);
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: linear-gradient(to bottom, #000 60%, transparent);
