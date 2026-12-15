@@ -1,6 +1,4 @@
 .home {
-  --glow-x: 78%;
-  --glow-y: 26%;
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -89,6 +87,32 @@
     rgb(0 0 0 / 0.75),
     transparent
   );
+}
+
+/* One entrance: the name rises, the details follow, the grid lights up. */
+.home-name {
+  animation: rise 0.8s var(--ease-out) both;
+}
+
+.home-details {
+  animation: rise 0.8s 0.15s var(--ease-out) both;
+}
+
+.grid-lit {
+  animation: light-up 1s 0.2s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 860px) {

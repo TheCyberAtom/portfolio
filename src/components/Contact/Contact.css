@@ -61,6 +61,35 @@
   cursor: default;
 }
 
+.send-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.send-btn.is-sending .icon {
+  animation: send-off 0.9s ease-in infinite;
+}
+
+@keyframes send-off {
+  60%,
+  100% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+.form-status p {
+  animation: status-in 0.3s var(--ease-out);
+}
+
+@keyframes status-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
 .form-status {
   min-height: 3.2em;
 }

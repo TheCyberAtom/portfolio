@@ -10,7 +10,7 @@ export const useActiveSection = (ids) => {
         const current = entries.find((entry) => entry.isIntersecting);
         if (current) setActiveId(current.target.id);
       },
-      { rootMargin: "-50% 0px -50% 0px" }
+      { rootMargin: "-50% 0px -50% 0px" },
     );
     ids.forEach((id) => observer.observe(document.getElementById(id)));
     return () => observer.disconnect();

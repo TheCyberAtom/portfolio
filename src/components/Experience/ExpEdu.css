@@ -47,6 +47,12 @@
   background-color: var(--secondary-color);
 }
 
+.timeline-progress {
+  height: 100%;
+  background-color: var(--primary-color);
+  transform-origin: top;
+}
+
 .timeline-item {
   position: relative;
   display: grid;

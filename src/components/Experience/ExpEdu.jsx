@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { userData } from "../../constants/userData";
 import Timeline from "./Timeline";
 import "./ExpEdu.css";
@@ -45,12 +46,18 @@ const ExpEdu = () => {
             onClick={() => setActiveId(id)}
           >
             {label}
-            {activeId === id && <span className="tab-underline" />}
+            {activeId === id && (
+              <motion.span layoutId="tab-underline" className="tab-underline" />
+            )}
           </button>
         ))}
       </div>
-      <div id="expedu-panel" role="tabpanel" aria-labelledby={`tab-${activeId}`}>
-        <Timeline items={items} />
+      <div
+        id="expedu-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${activeId}`}
+      >
+        <Timeline key={activeId} items={items} />
       </div>
     </section>
   );

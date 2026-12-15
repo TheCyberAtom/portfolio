@@ -18,7 +18,11 @@ const Contact = () => (
             </a>
           </li>
           <li>
-            <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">
+            <a
+              href={socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Icon name="linkedin" /> LinkedIn
             </a>
           </li>

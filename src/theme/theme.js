@@ -67,13 +67,16 @@ export const applyTheme = (colors) => {
     "--accent-text": ensureReadable(primaryColor, surface),
     "--secondary-color": secondaryColor,
     "--text-color": textColor,
-    "--grey-color": ensureReadable(mix(textColor, backgroundColor, 0.35), surface),
+    "--grey-color": ensureReadable(
+      mix(textColor, backgroundColor, 0.35),
+      surface,
+    ),
     "--background-color": backgroundColor,
     "--background-color-2": surface,
   };
   const root = document.documentElement;
   Object.entries(variables).forEach(([name, value]) =>
-    root.style.setProperty(name, value)
+    root.style.setProperty(name, value),
   );
   root.style.colorScheme = isDark(colors) ? "dark" : "light";
 };
@@ -81,7 +84,9 @@ export const applyTheme = (colors) => {
 export const loadTheme = () => {
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-    const isValid = Object.keys(darkTheme).every((key) => HEX.test(saved?.[key]));
+    const isValid = Object.keys(darkTheme).every((key) =>
+      HEX.test(saved?.[key]),
+    );
     return isValid ? saved : darkTheme;
   } catch {
     return darkTheme;
@@ -99,7 +104,7 @@ export const saveTheme = (colors) => {
 export const randomTheme = () => {
   const base = Math.random() < 0.5 ? darkTheme : lightTheme;
   const primaryColor = toHex(
-    Array.from({ length: 3 }, () => 40 + Math.random() * 200)
+    Array.from({ length: 3 }, () => 40 + Math.random() * 200),
   );
   return {
     ...base,

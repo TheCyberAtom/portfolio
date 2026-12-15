@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar/Navbar";
 import Home from "./components/Home/Home";
 import Skills from "./components/Skills/Skills";
@@ -6,7 +7,7 @@ import Projects from "./components/Projects/Projects";
 import Contact from "./components/Contact/Contact";
 
 const App = () => (
-  <>
+  <MotionConfig reducedMotion="user">
     <Navbar />
     <main>
       <Home />
@@ -15,7 +16,7 @@ const App = () => (
       <Projects />
       <Contact />
     </main>
-  </>
+  </MotionConfig>
 );
 
 export default App;

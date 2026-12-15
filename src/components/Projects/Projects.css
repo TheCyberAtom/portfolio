@@ -11,14 +11,10 @@
   gap: 28px clamp(28px, 5vw, 72px);
 }
 
-.project-image {
-  overflow: hidden;
-  border-radius: 16px;
-}
-
 .project-image img {
   width: 100%;
   height: auto;
+  border-radius: 16px;
 }
 
 .project h3 {

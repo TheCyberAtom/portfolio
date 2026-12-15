@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
 import CustomOptions from "../../customise/CustomOptions";
 import Icon from "../Icon";
 import { useActiveSection } from "./useActiveSection";
@@ -66,7 +71,14 @@ const Navbar = () => {
                 className="navbar-link"
                 aria-current={activeId === id ? "true" : undefined}
               >
-                {activeId === id && <span className="navbar-pill" />}
+                {activeId === id && (
+                  <motion.span
+                    layoutId="navbar-pill"
+                    layoutDependency={activeId}
+                    className="navbar-pill"
+                    transition={{ type: "spring", duration: 0.5, bounce: 0.15 }}
+                  />
+                )}
                 <Icon name={icon} />
                 <span className="navbar-label">{label}</span>
               </a>
@@ -84,11 +96,19 @@ const Navbar = () => {
           <Icon name="palette" />
         </button>
       </div>
-      {isThemeOpen && (
-        <div className="theme-panel">
-          <CustomOptions />
-        </div>
-      )}
+      <AnimatePresence>
+        {isThemeOpen && (
+          <motion.div
+            className="theme-panel"
+            initial={{ opacity: 0, x: "-50%", y: -12 }}
+            animate={{ opacity: 1, x: "-50%", y: 0 }}
+            exit={{ opacity: 0, x: "-50%", y: -12 }}
+            transition={{ duration: 0.2 }}
+          >
+            <CustomOptions />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };

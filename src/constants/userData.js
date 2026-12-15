@@ -1,6 +1,6 @@
 import SRMImg from "../assets/srm.svg";
 import TCSImg from "../assets/tcs.svg";
-import WissenImg from "../assets/wissen.png"
+import WissenImg from "../assets/wissen.png";
 import PortfolioImg from "../assets/portfolio.jpeg";
 import TasteTroopImg from "../assets/tastetroop.jpeg";
 import ReactIcon from "../assets/React.svg";
@@ -123,7 +123,14 @@ export const userData = {
         name: "TasteTroop",
         description:
           "A restaurant website where visitors explore the menu and order food.",
-        techStack: ["React", "React Router", "JavaScript", "Node.js", "Express", "MongoDB"],
+        techStack: [
+          "React",
+          "React Router",
+          "JavaScript",
+          "Node.js",
+          "Express",
+          "MongoDB",
+        ],
         image: TasteTroopImg,
         github: "https://github.com/TheCyberAtom/TasteTroop",
         website: "https://tastetroop.onrender.com/",
@@ -131,8 +138,7 @@ export const userData = {
       {
         id: 2,
         name: "Portfolio V1",
-        description:
-          "The first version of this site, animated with GSAP.",
+        description: "The first version of this site, animated with GSAP.",
         techStack: ["React", "JavaScript", "CSS", "GSAP", "Netlify"],
         image: PortfolioImg,
         github: "https://github.com/TheCyberAtom/My-PortFolio",

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { userData } from "../../constants/userData";
 import Icon from "../Icon";
 
@@ -32,7 +33,7 @@ const ContactForm = () => {
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         form,
-        import.meta.env.VITE_APP_EMAILJS_USER_ID
+        import.meta.env.VITE_APP_EMAILJS_USER_ID,
       );
       setForm(emptyForm);
       setStatus("sent");
@@ -89,8 +90,19 @@ const ContactForm = () => {
         className={`primary-button send-btn is-${status}`}
         aria-disabled={isSending || status === "sent"}
       >
-        {buttonText[status]}
-        <Icon name={status === "sent" ? "check" : "send"} />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={status}
+            className="send-label"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.15 }}
+          >
+            {buttonText[status]}
+            <Icon name={status === "sent" ? "check" : "send"} />
+          </motion.span>
+        </AnimatePresence>
       </button>
       <div className="form-status" role="status">
         {status === "sent" && <p>Thanks, your message is on its way to me.</p>}
