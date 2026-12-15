@@ -47,9 +47,13 @@
   border-radius: 5px;
   cursor: pointer;
   transition: all 0.5s;
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
 }
 
-.tab p {
+.tab {
   font-size: var(--font-size-l);
   font-weight: 500;
 }

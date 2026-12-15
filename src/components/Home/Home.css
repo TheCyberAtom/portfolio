@@ -37,7 +37,7 @@
   justify-content: center;
 }
 
-.home-content-text .title h1 {
+.home-content-text .title span {
   background: linear-gradient(
     to bottom,
     var(--text-color) 40%,

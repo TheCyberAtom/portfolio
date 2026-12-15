@@ -1,4 +1,3 @@
-import React from "react";
 import CodeIcon from "@mui/icons-material/Code";
 import LanguageIcon from "@mui/icons-material/Language";
 import { motion } from "framer-motion";
@@ -20,7 +19,7 @@ const ProjectCard = ({ item }) => {
       </div>
       <div className="project-details">
         <div className="project-title">
-          <h2>{item.name}</h2>
+          <h3>{item.name}</h3>
           <p>{item.description}</p>
         </div>
         <div className="project-stacks">
@@ -39,7 +38,7 @@ const ProjectCard = ({ item }) => {
               target="_blank"
               rel="noopener noreferrer"
               className="code-btn"
-              aria-label="view code of this project"
+              aria-label={`View code for ${item.name}`}
             >
               <CodeIcon className="code-icon" />
             </a>
@@ -48,7 +47,7 @@ const ProjectCard = ({ item }) => {
               target="_blank"
               rel="noopener noreferrer"
               className="view-btn"
-              aria-label="View this project live"
+              aria-label={`View ${item.name} live`}
             >
               <LanguageIcon className="live-icon" />
             </a>

@@ -34,11 +34,11 @@
   z-index: 9;
 }
 
-.navbar-item p {
+.navbar-item .nav-label {
   font-size: var(--font-size-m);
 }
 
-.navbar-item p:hover {
+.navbar-item .nav-label:hover {
   color: var(--primary-color);
   cursor: pointer;
 }
@@ -50,9 +50,12 @@
 
 /* Hide text on mobile */
 @media (max-width: 768px) {
-  .navbar-item p {
-    display: none;
-    transition: all 1s linear;
+  .navbar-item .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

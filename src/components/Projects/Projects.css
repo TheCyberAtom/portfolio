@@ -72,7 +72,7 @@
   width: 100%;
 }
 
-.project-title h2 {
+.project-title h3 {
   font-size: var(--font-size-xxl);
   font-weight: 500;
 }

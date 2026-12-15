@@ -1,4 +1,3 @@
-import React from "react";
 import { userData } from "../../constants/userData";
 import ProjectCard from "./ProjectCard";
 import { motion } from "framer-motion";
@@ -15,7 +14,7 @@ const Projects = () => {
           //   viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <h1 className="section-title">{userData.projectsData.title}</h1>
+          <h2 className="section-title">{userData.projectsData.title}</h2>
         </motion.div>
         <motion.div
           className="projects-content-description"

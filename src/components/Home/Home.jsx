@@ -1,4 +1,3 @@
-import React from "react";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -25,9 +24,10 @@ const Home = () => {
               Based In {userData.location.toUpperCase()}
             </motion.p>
           </div>
-          <div className="title">
+          <h1 className="title" aria-label={userData.role}>
             {letters.map((letter, index) => (
-              <motion.h1
+              <motion.span
+                aria-hidden="true"
                 key={index}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -35,9 +35,9 @@ const Home = () => {
                 className="title-letter"
               >
                 {letter === " " ? "\u00A0" : letter}
-              </motion.h1>
+              </motion.span>
             ))}
-          </div>
+          </h1>
           <div className="sub-title">
             <p>{userData.role_desc}</p>
           </div>
@@ -50,7 +50,6 @@ const Home = () => {
             className="secondary-button"
             href="/Resume_Portfolio.pdf"
             target="_blank"
-            aria-label="Resume"
             rel="noopener noreferrer"
           >
             Download Resume <FileDownloadIcon className="btn-icon" />
@@ -72,7 +71,7 @@ const Home = () => {
           <motion.a
             className="github"
             href="https://github.com/TheCyberAtom"
-            aria-label="github profile"
+            aria-label="GitHub profile"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 150 }}
@@ -84,7 +83,7 @@ const Home = () => {
           <motion.a
             className="linkedin"
             href="https://www.linkedin.com/in/thecyberatom/"
-            aria-label="github profile"
+            aria-label="LinkedIn profile"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 150 }}

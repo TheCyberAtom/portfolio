@@ -1,4 +1,3 @@
-import React from "react";
 import { userData } from "../../constants/userData";
 import "./ExpEdu.css";
 
@@ -8,7 +7,7 @@ const Education = () => {
       {userData.experienceData?.edu?.map((eduItem, index) => {
         return (
           <div key={index} className="education-item">
-            <img className="college-logo" src={eduItem.image} alt="TCS" />
+            <img className="college-logo" src={eduItem.image} alt="" />
             <div className="vertical-line" />
             <div className="education-content">
               <span>{eduItem.year}</span>

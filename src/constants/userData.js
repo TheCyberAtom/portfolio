@@ -109,7 +109,7 @@ export const userData = {
   },
   experienceData: {
     title: "Experience",
-    desc: "A glimpse into my academic and profesional experience, shaping my growth in the tech world.",
+    desc: "A glimpse into my academic and professional experience, shaping my growth in the tech world.",
     exp: [
       {
         id: 1,
