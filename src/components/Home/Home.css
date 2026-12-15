@@ -91,8 +91,9 @@
 }
 
 /* One entrance: the name rises, the details follow, the grid lights up. */
+/* The name never fades: hidden text would delay Largest Contentful Paint. */
 .home-name {
-  animation: rise 0.8s var(--ease-out) both;
+  animation: slide-up 0.8s var(--ease-out) both;
 }
 
 .home-details {
@@ -106,6 +107,12 @@
 @keyframes rise {
   from {
     opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@keyframes slide-up {
+  from {
     transform: translateY(32px);
   }
 }
