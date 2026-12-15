@@ -1,78 +1,94 @@
-import { useRef, useState } from "react";
-import HomeIcon from "@mui/icons-material/Home";
-import PersonIcon from "@mui/icons-material/Person";
-import LaptopMacIcon from "@mui/icons-material/LaptopMac";
-import PermPhoneMsgIcon from "@mui/icons-material/PermPhoneMsg";
-import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useMotionValueEvent, useScroll } from "framer-motion";
+import CustomOptions from "../../customise/CustomOptions";
+import Icon from "../Icon";
+import { useActiveSection } from "./useActiveSection";
 import "./Navbar.css";
+
+const items = [
+  { id: "home", label: "Home", icon: "home" },
+  { id: "skills", label: "Skills", icon: "code" },
+  { id: "expedu", label: "Experience", icon: "work" },
+  { id: "projects", label: "Projects", icon: "laptop" },
+  { id: "contact", label: "Contact", icon: "email" },
+];
+const sectionIds = items.map((item) => item.id);
 
 const Navbar = () => {
   const [isHidden, setIsHidden] = useState(false);
-  const { scrollY } = useScroll(0);
-  const lastRef = useRef(0);
+  const [isThemeOpen, setIsThemeOpen] = useState(false);
+  const activeId = useActiveSection(sectionIds);
+  const { scrollY } = useScroll();
+  const lastY = useRef(0);
+  const navRef = useRef(null);
+  const themeButtonRef = useRef(null);
 
+  // Hide while scrolling down, show again on the way up.
   useMotionValueEvent(scrollY, "change", (y) => {
-    const difference = y - lastRef.current;
+    const difference = y - lastY.current;
     if (Math.abs(difference) > 50) {
       setIsHidden(difference > 0);
-      lastRef.current = y;
+      lastY.current = y;
     }
   });
 
+  useEffect(() => {
+    if (!isThemeOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      setIsThemeOpen(false);
+      themeButtonRef.current.focus();
+    };
+    const handlePointerDown = (e) => {
+      if (!navRef.current.contains(e.target)) setIsThemeOpen(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isThemeOpen]);
+
   return (
-    <nav className="navbar" id="navbar" aria-label="Main">
-      <motion.div
-        className="navbar-content shimmer"
-        onFocus={() => setIsHidden(false)}
-        initial={{ y: -150 }}
-        animate={isHidden ? "hidden" : "visible"}
-        variants={{
-          hidden: {
-            y: "-100%",
-          },
-          visible: {
-            y: "125%",
-          },
-        }}
-        transition={{
-          duration: 1,
-          ease: "easeOut",
-        }}
-      >
+    <nav
+      ref={navRef}
+      className={isHidden && !isThemeOpen ? "navbar is-hidden" : "navbar"}
+      aria-label="Main"
+      onFocus={() => setIsHidden(false)}
+    >
+      <div className="navbar-bar">
         <ul className="navbar-items">
-          <li className="navbar-item">
-            <a href="#home">
-              <HomeIcon className="icon" />
-              <span className="nav-label">Home</span>
-            </a>
-          </li>
-          <li className="navbar-item">
-            <a href="#skills">
-              <PersonIcon className="icon" />
-              <span className="nav-label">Skills</span>
-            </a>
-          </li>
-          <li className="navbar-item">
-            <a href="#expedu">
-              <BusinessCenterIcon className="icon" />
-              <span className="nav-label">Experience</span>
-            </a>
-          </li>
-          <li className="navbar-item">
-            <a href="#projects">
-              <LaptopMacIcon className="icon" />
-              <span className="nav-label">Projects</span>
-            </a>
-          </li>
-          <li className="navbar-item">
-            <a href="#contact">
-              <PermPhoneMsgIcon className="icon" />
-              <span className="nav-label">Contact</span>
-            </a>
-          </li>
+          {items.map(({ id, label, icon }) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="navbar-link"
+                aria-current={activeId === id ? "true" : undefined}
+              >
+                {activeId === id && <span className="navbar-pill" />}
+                <Icon name={icon} />
+                <span className="navbar-label">{label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
-      </motion.div>
+        <button
+          ref={themeButtonRef}
+          type="button"
+          className="theme-button"
+          aria-label="Customise theme"
+          aria-expanded={isThemeOpen}
+          onClick={() => setIsThemeOpen((open) => !open)}
+        >
+          <Icon name="palette" />
+        </button>
+      </div>
+      {isThemeOpen && (
+        <div className="theme-panel">
+          <CustomOptions />
+        </div>
+      )}
     </nav>
   );
 };

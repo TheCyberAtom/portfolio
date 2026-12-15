@@ -1,68 +1,100 @@
 .navbar {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  transition: transform 0.4s var(--ease-out);
 }
 
-.navbar-content {
-  margin: 0 auto;
-  color: var(--text-color);
+.navbar.is-hidden {
+  transform: translate(-50%, calc(-100% - 24px));
+}
+
+.navbar-bar,
+.theme-panel {
   background-color: var(--background-color-2);
   border: 1px solid var(--secondary-color);
-  border-radius: 30px;
-  padding: 13px 30px;
-  position: fixed;
-  z-index: 10;
 }
-.navbar-content .navbar-items {
+
+.navbar-bar {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 30px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 999px;
 }
 
-.navbar-items .navbar-item {
-  list-style: none;
+.navbar-items {
   display: flex;
-  justify-content: center;
+}
+
+.navbar-link,
+.theme-button {
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  transition: color 0.2s;
 }
 
-.navbar-item a {
-  z-index: 9;
+.navbar-link {
+  padding: 0 18px;
 }
 
-.navbar-item .nav-label {
-  font-size: var(--font-size-m);
+.navbar-link .icon {
+  display: none;
 }
 
-.navbar-item .nav-label:hover {
-  color: var(--primary-color);
-  cursor: pointer;
+.navbar-label,
+.navbar-link .icon {
+  position: relative;
 }
 
-.navbar-item .icon:hover {
-  color: var(--primary-color);
-  cursor: pointer;
+.navbar-link:hover,
+.theme-button {
+  color: var(--accent-text);
 }
 
-/* Hide text on mobile */
+.navbar-link[aria-current] {
+  color: var(--on-primary);
+}
+
+.navbar-pill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--primary-color);
+  border-radius: 999px;
+}
+
+.theme-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  border-radius: 16px;
+  transform: translateX(-50%);
+}
+
 @media (max-width: 768px) {
-  .navbar-item .nav-label {
+  .navbar-link {
+    padding: 0;
+  }
+  .navbar-link .icon {
+    display: block;
+  }
+  /* Visually hidden, still read by screen readers. */
+  .navbar-label {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-  }
-}
-
-/* Hide icons on larger screens */
-@media (min-width: 769px) {
-  .navbar-item .icon {
-    display: none;
-    transition: all 1s linear;
   }
 }

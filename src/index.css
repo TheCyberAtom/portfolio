@@ -1,152 +1,129 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
 
+/* Colours are the dark defaults; theme/theme.js overrides them at runtime. */
 :root {
-  --background-color: hsl(0, 0%, 4%);
-  --background-color-2: hsl(0, 0%, 10%);
-  --text-color: hsl(0, 0%, 99%);
-  --grey-color: hsl(0, 0%, 65%);
-  --primary-color: hsl(36, 100%, 50%);
-  --secondary-color: hsl(0, 0%, 27%);
+  --background-color: #0a0a0a;
+  --background-color-2: #1b1b1b;
+  --text-color: #fdfdfd;
+  --grey-color: #a8a8a8;
+  --primary-color: #ff9900;
   --on-primary: #000000;
   --accent-text: #ff9900;
-  /* --background-color: #0a0a0a;
-  --background-color-2: #191919;
-  --text-color: #fdfdfd;
-  --grey-color: #b2b2b2;
-  --primary-color: #ff9900;
-  --secondary-color: #454545; */
-  --font-size-xs: 12px;
-  --font-size-s: 14px;
-  --font-size-m: 16px;
-  --font-size-l: 18px;
-  --font-size-xl: 20px;
-  --font-size-xxl: 26px;
-  --font-size-xxxl: 48px;
+  --secondary-color: #454545;
+
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-xxl: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+
+  --gutter: clamp(20px, 5vw, 80px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  background-color: var(--background-color);
-}
-
 body {
-  width: 100%;
-  height: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  overflow-y: auto;
-  font-family: "Poppins", sans-serif;
+  font-family: "Poppins", system-ui, sans-serif;
+  line-height: 1.6;
   color: var(--text-color);
+  background-color: var(--background-color);
+  overflow-x: clip;
 }
 
 a {
-  all: unset;
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
   cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 120px) var(--gutter);
+}
+
+.section-title {
+  font-size: var(--text-xxl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.section-desc {
+  max-width: 55ch;
+  margin-top: 12px;
+  font-size: var(--text-l);
+  color: var(--grey-color);
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 24px;
+  font-weight: 500;
+  border: 1px solid var(--secondary-color);
+  border-radius: 999px;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .primary-button {
-  all: unset;
-  cursor: pointer;
-  padding: 12px 20px;
-  border-radius: 30px;
-  background-color: var(--primary-color);
-  border: 1px solid var(--primary-color);
   color: var(--on-primary);
-  transition: all 0.6s;
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
 }
+
 .primary-button:hover {
-  background-color: var(--background-color-2);
-  color: var(--primary-color);
-  border: 1px solid var(--primary-color);
+  color: var(--accent-text);
+  background-color: transparent;
 }
 
-.secondary-button {
-  all: unset;
-  cursor: pointer;
-  padding: 12px 20px;
-  border-radius: 30px;
-  border: 1px solid var(--secondary-color);
-  transition: all 0.6s;
-}
 .secondary-button:hover {
-  border: 1px solid var(--primary-color);
-}
-
-.shimmer {
-  position: relative;
-  overflow: hidden;
-  background: #f0f0f0;
-  border-radius: 8px;
-}
-
-.shimmer::before {
-  content: "";
-  position: absolute;
-  width: 100px;
-  height: 100%;
-  background-image: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0) 30%,
-    rgba(148, 147, 147, 0.1),
-    rgba(255, 255, 255, 0) 70%
-  );
-  top: 0;
-  left: -100px;
-  animation: shimmer 4s infinite linear;
-}
-
-@keyframes shimmer {
-  0% {
-    left: -100%;
-  }
-  100% {
-    left: 100%;
-  }
-}
-
-/* ------------------------------- */
-/*        Responsive Design        */
-/* ------------------------------- */
-
-@media (max-width: 1024px) {
-  :root {
-    --font-size-xs: 11px;
-    --font-size-s: 13px;
-    --font-size-m: 15px;
-    --font-size-l: 17px;
-    --font-size-xl: 19px;
-    --font-size-xxl: 24px;
-    --font-size-xxxl: 40px;
-  }
-}
-
-@media (max-width: 768px) {
-  :root {
-    --font-size-xs: 10px;
-    --font-size-s: 12px;
-    --font-size-m: 14px;
-    --font-size-l: 16px;
-    --font-size-xl: 18px;
-    --font-size-xxl: 22px;
-    --font-size-xxxl: 36px;
-  }
-}
-
-@media (max-width: 480px) {
-  :root {
-    --font-size-xs: 10px;
-    --font-size-s: 11px;
-    --font-size-m: 13px;
-    --font-size-l: 15px;
-    --font-size-xl: 17px;
-    --font-size-xxl: 20px;
-    --font-size-xxxl: 32px;
-  }
+  border-color: var(--accent-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -162,9 +139,4 @@ a {
     animation: none !important;
     transition: none !important;
   }
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent-text) !important;
-  outline-offset: 3px;
 }

@@ -1,61 +1,36 @@
-import CodeIcon from "@mui/icons-material/Code";
-import LanguageIcon from "@mui/icons-material/Language";
-import { motion } from "framer-motion";
-import "./Projects.css";
+import Icon from "../Icon";
 
-const ProjectCard = ({ item }) => {
-  return (
-    <motion.div
-      className="project-item"
-      initial={{ opacity: 0, y: 75 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.1 }}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      //   viewport={{ once: true }}
-    >
-      <div className="project-image">
-        <img src={item.image} alt={item.name} />
+const ProjectCard = ({ item }) => (
+  <article className="project">
+    <div className="project-image">
+      <img src={item.image} alt={`${item.name} home page on a laptop`} width="2000" height="1333" loading="lazy" />
+    </div>
+    <div className="project-details">
+      <h3>{item.name}</h3>
+      <p className="project-description">{item.description}</p>
+      <p className="project-stack">{item.techStack.join(", ")}</p>
+      <div className="project-links">
+        <a
+          href={item.website}
+          className="primary-button"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View site: ${item.name}`}
+        >
+          View site <Icon name="external" />
+        </a>
+        <a
+          href={item.github}
+          className="secondary-button"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View code: ${item.name}`}
+        >
+          View code <Icon name="github" />
+        </a>
       </div>
-      <div className="project-details">
-        <div className="project-title">
-          <h3>{item.name}</h3>
-          <p>{item.description}</p>
-        </div>
-        <div className="project-stacks">
-          <div className="stacks">
-            {item.techStack.map((tech) => {
-              return (
-                <p key={tech} className="tech-stack">
-                  {tech}
-                </p>
-              );
-            })}
-          </div>
-          <div className="project-btns">
-            <a
-              href={item.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="code-btn"
-              aria-label={`View code for ${item.name}`}
-            >
-              <CodeIcon className="code-icon" />
-            </a>
-            <a
-              href={item.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="view-btn"
-              aria-label={`View ${item.name} live`}
-            >
-              <LanguageIcon className="live-icon" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-};
+    </div>
+  </article>
+);
 
 export default ProjectCard;

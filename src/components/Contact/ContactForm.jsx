@@ -1,6 +1,6 @@
 import { useState } from "react";
-import SendIcon from "@mui/icons-material/Send";
 import { userData } from "../../constants/userData";
+import Icon from "../Icon";
 
 const emptyForm = { name: "", email: "", message: "" };
 
@@ -90,7 +90,7 @@ const ContactForm = () => {
         aria-disabled={isSending || status === "sent"}
       >
         {buttonText[status]}
-        {status !== "sent" && <SendIcon className="send-icon" />}
+        <Icon name={status === "sent" ? "check" : "send"} />
       </button>
       <div className="form-status" role="status">
         {status === "sent" && <p>Thanks, your message is on its way to me.</p>}

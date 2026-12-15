@@ -1,44 +1,33 @@
-import { motion } from "framer-motion";
-import "./Skills.css";
-import SkillCard from "./SkillCard";
 import { userData } from "../../constants/userData";
+import "./Skills.css";
 
-const Skills = () => {
-  return (
-    <div className="skills" id="skills">
-      <div className="skills-content">
-        <motion.div
-          className="skills-content-title"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          //   viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-        >
-          <h2 className="section-title">{userData.skillsData.title}</h2>
-        </motion.div>
-        <motion.div
-          className="skills-content-description"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          //   viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-        >
-          <p className="section-desc">{userData.skillsData.desc}</p>
-        </motion.div>
-        <motion.div
-          className="skills-content-items"
-          initial={{ opacity: 0, y: 75 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          //   viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-        >
-          {userData.skillsData?.technologies?.map((item) => {
-            return <SkillCard item={item} key={item.id} />;
-          })}
-        </motion.div>
-      </div>
+const Skills = () => (
+  <section className="section" id="skills">
+    <h2 className="section-title">{userData.skillsData.title}</h2>
+    <p className="section-desc">{userData.skillsData.desc}</p>
+    <div className="skill-groups">
+      {userData.skillsData.groups.map(({ name, items }) => (
+        <div key={name} className="skill-group">
+          <h3>{name}</h3>
+          <ul className="skill-items">
+            {items.map((item) => (
+              <li key={item.name} className="skill-item">
+                {item.mono ? (
+                  <span
+                    className="skill-icon skill-icon-mono"
+                    style={{ maskImage: `url("${item.image}")` }}
+                  />
+                ) : (
+                  <img className="skill-icon" src={item.image} alt="" />
+                )}
+                {item.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
-  );
-};
+  </section>
+);
 
 export default Skills;

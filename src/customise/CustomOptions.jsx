@@ -1,8 +1,4 @@
 import { useState } from "react";
-import WbSunnyIcon from "@mui/icons-material/WbSunny";
-import BedtimeIcon from "@mui/icons-material/Bedtime";
-import ShuffleIcon from "@mui/icons-material/Shuffle";
-import SettingsBackupRestoreIcon from "@mui/icons-material/SettingsBackupRestore";
 import {
   applyTheme,
   darkTheme,
@@ -13,6 +9,7 @@ import {
   saveTheme,
   toggledTheme,
 } from "../theme/theme";
+import Icon from "../components/Icon";
 import "./Customise.css";
 
 const swatches = [
@@ -53,15 +50,15 @@ const CustomOptions = () => {
       </div>
       <div className="theme-actions">
         <button type="button" onClick={() => updateTheme(toggledTheme(colors))}>
-          {dark ? <WbSunnyIcon /> : <BedtimeIcon />}
+          <Icon name={dark ? "sun" : "moon"} />
           {dark ? "Light" : "Dark"}
         </button>
         <button type="button" onClick={() => updateTheme(randomTheme())}>
-          <ShuffleIcon />
+          <Icon name="shuffle" />
           Random
         </button>
         <button type="button" onClick={() => updateTheme(darkTheme)}>
-          <SettingsBackupRestoreIcon />
+          <Icon name="reset" />
           Reset
         </button>
       </div>
